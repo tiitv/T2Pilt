@@ -1,11 +1,12 @@
-# T2Pilt 0.4.2
+# T2Pilt GitHub 0.6.0 – kaardimoodul
 
-Paigalda **mõlemad** failid GitHubi repositooriumi juurkausta:
-- `index.html` (asenda vana)
-- `teeregister-042.js` (uus failinimi; ära nimeta ümber)
+Kaamera 0.4.4, GPS/OSM/Teeregister, Kiirpilt/Kõrge kvaliteet. Uus Leaflet-kaart: GPS asukoht, teemad, fotopunktid (või kaardita), märkmed, KML/GeoJSON import ja area_code-põhine KML eksport.
 
-Uus failinimi väldib vana `teeregister.js` brauserivahemälu kasutamist. Veendu, et lehel kuvatakse pealkiri **T2Pilt – veebiproov 0.4.2**. Kui endiselt on näha 0.4.1 või 0.4, kasutatakse vana index.html faili või muud avaldamisharu. Ava leht privaatrežiimis või lisa veebilehe aadressile `?v=042`.
+## Paigaldus
+Laadi kõik kolm faili GitHub Pagesi juurkausta: index.html, map-module.js, teeregister-042.js. Vajab HTTPS-i. Leaflet laetakse CDN-ist. Isiklikud kaardikirjed salvestuvad ainult sama seadme localStorage'isse: ei ole pilves ega varundatud. Ühised kirjed on GitHubi versioonis välja lülitatud, sest autentitud salvestusserver puudub.
 
-Diagnostikas kuvatakse rakenduse ja mooduli versioon. Kui tekib viga, kopeeri kogu diagnostikatekst.
+## VAAL
+Sisesta otse allalaaditava KML/GeoJSON faili HTTPS URL või vali kohalik fail. VAALi ametlik avalike teenuste leht: https://vaal.viimsi.ee/openData. WFS-i GetFeature URL tuleb teenuse ja kihi järgi eraldi tuvastada; CORS võib takistada brauserist päringut. Imporditud objektid rühmitatakse omaduse area_code järgi (kui puudub, MAARATLEMATA). Väljund: iga piirkonna KML; CoMapsi impordi toimimist tuleb seadmel kontrollida. Automaatselt VAALi serverist sobiva kihi leidmist pole veel realiseeritud.
 
-WFS 1.0.0 GPS-päring, 50–600 m otsingualad ja arvutuslik kilometraaž on endised. CORS pole veel tegelikus telefonibrauseris kinnitatud.
+## Piirangud
+Foto kaardipunkti lisamine ei tähenda foto pilve varundamist. Fotod salvestatakse endiselt JPG-failidena seadmesse. Kaardipunkt sisaldab foto nime ja metaandmeid, mitte pildi faile. Brauseri mälu tühjendamine kustutab isiklikud kaardikirjed. Leafleti CDN, OSM, Teeregister ja VAAL vajavad internetti. Testida iPhone Safaris.
